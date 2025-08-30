@@ -1,0 +1,116 @@
+/* ==== Home Section ==== */
+.home-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(to bottom, #0f172a, #000, #0f172a);
+  color: white;
+  padding: 0 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative Glow */
+.home-container::before {
+  content: "";
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15), transparent 70%);
+  border-radius: 50%;
+  animation: pulseGlow 6s infinite alternate;
+  z-index: 0;
+}
+
+@keyframes pulseGlow {
+  from {
+    opacity: 0.4;
+    transform: translateX(-50%) scale(1);
+  }
+  to {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* Title */
+.home-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 1s ease forwards;
+}
+
+@media (min-width: 768px) {
+  .home-title {
+    font-size: 4.5rem;
+  }
+}
+
+/* Highlight Accent */
+.highlight {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0px 0px 12px rgba(99, 102, 241, 0.6);
+}
+
+/* Subtitle */
+.home-subtitle {
+  font-size: 1.2rem;
+  color: #d1d5db;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 1.3s ease forwards;
+  opacity: 0;
+}
+
+@media (min-width: 768px) {
+  .home-subtitle {
+    font-size: 1.5rem;
+  }
+}
+
+/* Call-to-Action Button */
+.home-btn {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 1.6s ease forwards;
+  opacity: 0;
+}
+
+.home-btn:hover {
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.6);
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
